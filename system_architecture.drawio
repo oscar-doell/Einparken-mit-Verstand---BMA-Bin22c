@@ -1,0 +1,82 @@
+<mxGraphModel dx="2160" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#FFFFFF,#9E9E9E)" math="0" shadow="1">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="beamng" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffdfbf;strokeColor=#555555;fontSize=14;" value="BeamNG.tech&lt;br&gt;(Simulationsumgebung)" vertex="1">
+      <mxGeometry height="130" width="450" x="100" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="frames" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe9a6;strokeColor=#555555;fontSize=14;" value="Frames&lt;br&gt;(Fotos)" vertex="1">
+      <mxGeometry height="70" width="180" x="80" y="200" as="geometry" />
+    </mxCell>
+    <mxCell id="telemetry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe9a6;strokeColor=#555555;fontSize=14;" value="Telemetriedaten" vertex="1">
+      <mxGeometry height="70" width="180" x="320" y="200" as="geometry" />
+    </mxCell>
+    <mxCell id="control_loop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0e1ff;strokeColor=#444444;fontSize=14;" value="Python Control Loop&lt;br&gt;(Zustand → Aktion → Reward → Next State)" vertex="1">
+      <mxGeometry height="320" width="790" x="10" y="300" as="geometry" />
+    </mxCell>
+    <mxCell id="camera_layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5f0c9;strokeColor=#444444;fontSize=14;" value="Camera Layer&#xa;(Preprocessing, Encoding)" vertex="1">
+      <mxGeometry height="90" width="200" x="60" y="340" as="geometry" />
+    </mxCell>
+    <mxCell id="llm_interface" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffc6c6;strokeColor=#444444;fontSize=14;" value="LLM-Schnittstelle&#xa;(OpenRouter API)&#xa;Dynamisches Prompting" vertex="1">
+      <mxGeometry height="110" width="240" x="300" y="320" as="geometry" />
+    </mxCell>
+    <mxCell id="action_logic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6d7ef;strokeColor=#444444;fontSize=14;" value="Action Logic&#xa;(Steering / Throttle / Brake)" vertex="1">
+      <mxGeometry height="90" width="200" x="580" y="360" as="geometry" />
+    </mxCell>
+    <mxCell id="reward" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcdcd;strokeColor=#aa3333;fontSize=14;" value="Reward- &amp; Ereignis-System&#xa;(Crash / Stuck / Parking)" vertex="1">
+      <mxGeometry height="90" width="260" x="440" y="510" as="geometry" />
+    </mxCell>
+    <mxCell id="tracker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d7e6ff;strokeColor=#3c6ccf;fontSize=14;" value="Vehicle State Tracker&#xa;(Sensor- &amp; Statusüberwachung)" vertex="1">
+      <mxGeometry height="90" width="260" x="60" y="510" as="geometry" />
+    </mxCell>
+    <mxCell id="logging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#444444;fontSize=14;" value="Logging &amp; Datenverarbeitung&#xa;– drive_log.csv&#xa;– runtime.log&#xa;– ai_exchange.jsonl&#xa;– Frame-Storage" vertex="1">
+      <mxGeometry height="140" width="450" x="640" y="670" as="geometry" />
+    </mxCell>
+    <mxCell id="vlm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0f0d0;strokeColor=#336633;fontSize=14;" value="Vision-Language-Model (VLM)&#xa;(Bild + Telemetrie → Steuereingaben)" vertex="1">
+      <mxGeometry height="150" width="330" x="900" y="300" as="geometry" />
+    </mxCell>
+    <mxCell id="dynmem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0d2e6;strokeColor=#993366;fontSize=14;" value="Dynamisches Gedächtnis&lt;br&gt;(Fehlerregeln die in Prompts injiziert werden)" vertex="1">
+      <mxGeometry height="150" width="330" x="900" y="480" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" edge="1" parent="1" source="beamng" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="frames">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" edge="1" parent="1" source="beamng" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="telemetry">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" edge="1" parent="1" source="frames" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="camera_layer">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l4" edge="1" parent="1" source="telemetry" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="llm_interface">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l5" edge="1" parent="1" source="camera_layer" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="llm_interface">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l6" edge="1" parent="1" source="llm_interface" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="vlm">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="698" y="369" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="l7" edge="1" parent="1" source="vlm" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="action_logic">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l8" edge="1" parent="1" source="action_logic" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="beamng">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l9" edge="1" parent="1" source="tracker" style="endArrow=block;rounded=0;html=1;strokeColor=light-dark(#000000,#FFFFFF);strokeWidth=1.5;" target="reward">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l10" edge="1" parent="1" source="reward" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="dynmem">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l11" edge="1" parent="1" source="dynmem" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="llm_interface">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l12" edge="1" parent="1" source="control_loop" style="endArrow=block;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;" target="logging">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
